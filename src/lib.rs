@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-file-writer — Minimal distraction-free text writer.
 //!
 //! Provides text buffer modeling, word/character metric calculation,
 //! auto-save state serialization, and focus-mode typography preferences.
 //!
-//! Inspired by Omarchy's serene, text-focused desktop environment, Hyprland's
+//! SigmaOS-native component's serene, text-focused desktop environment, Hyprland's
 //! smooth UI transitions, and Catppuccin Mocha's eye-friendly reading contrast.
 //!
 //! Principles: deterministic text metrics, zero `unsafe`, pure `std`.
@@ -201,7 +201,7 @@ mod tests {
     fn text_stats_calculation() {
         // Arrange
         let mut buf = DocumentBuffer::new();
-        buf.set_text("SigmaOS is an operating system inspired by Omarchy.\nClean, calm, and distraction-free.");
+        buf.set_text("SigmaOS is an operating system SigmaOS-native component");
 
         // Act
         let stats = buf.stats();
