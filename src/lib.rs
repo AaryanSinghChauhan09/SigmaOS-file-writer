@@ -151,7 +151,7 @@ impl DocumentBuffer {
         } else {
             self.content.lines().count()
         };
-        let reading_time_minutes = (words + 199) / 200; // ~200 wpm reading speed
+        let reading_time_minutes = words.div_ceil(200); // ~200 wpm reading speed
         TextStats {
             words,
             characters: chars,
