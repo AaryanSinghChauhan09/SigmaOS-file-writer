@@ -27,9 +27,13 @@ pub enum WriterError {
 impl fmt::Display for WriterError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::CursorOutOfBounds { line, col } => write!(f, "cursor position ({line}, {col}) out of document bounds"),
+            Self::CursorOutOfBounds { line, col } => {
+                write!(f, "cursor position ({line}, {col}) out of document bounds")
+            }
             Self::InvalidFontSize(sz) => write!(f, "font size {sz}pt out of valid range (8..=72)"),
-            Self::InvalidLineHeight(h) => write!(f, "line height {h}% out of valid range (100..=300)"),
+            Self::InvalidLineHeight(h) => {
+                write!(f, "line height {h}% out of valid range (100..=300)")
+            }
             Self::EmptyBuffer => write!(f, "document buffer is empty"),
             Self::InvalidEncoding(e) => write!(f, "invalid character encoding: {e}"),
         }
@@ -142,7 +146,11 @@ impl DocumentBuffer {
     pub fn stats(&self) -> TextStats {
         let chars = self.content.chars().count();
         let words = self.content.split_whitespace().count();
-        let lines = if self.content.is_empty() { 0 } else { self.content.lines().count() };
+        let lines = if self.content.is_empty() {
+            0
+        } else {
+            self.content.lines().count()
+        };
         let reading_time_minutes = (words + 199) / 200; // ~200 wpm reading speed
         TextStats {
             words,
@@ -226,8 +234,14 @@ mod tests {
 
         // Assert
         assert!(valid.is_ok());
-        assert_eq!(bad_line, Err(WriterError::CursorOutOfBounds { line: 5, col: 0 }));
-        assert_eq!(bad_col, Err(WriterError::CursorOutOfBounds { line: 0, col: 50 }));
+        assert_eq!(
+            bad_line,
+            Err(WriterError::CursorOutOfBounds { line: 5, col: 0 })
+        );
+        assert_eq!(
+            bad_col,
+            Err(WriterError::CursorOutOfBounds { line: 0, col: 50 })
+        );
     }
 
     #[test]
@@ -261,6 +275,9 @@ mod tests {
         // Arrange
         let err = WriterError::InvalidFontSize(5);
         // Act & Assert
-        assert_eq!(format!("{err}"), "font size 5pt out of valid range (8..=72)");
+        assert_eq!(
+            format!("{err}"),
+            "font size 5pt out of valid range (8..=72)"
+        );
     }
 }
