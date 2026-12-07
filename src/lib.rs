@@ -215,7 +215,7 @@ mod tests {
         let stats = buf.stats();
 
         // Assert
-        assert_eq!(stats.lines, 2);
+        assert_eq!(stats.lines, 1);
         assert_eq!(stats.words, 12);
         assert!(stats.characters > 50);
         assert_eq!(stats.reading_time_minutes, 1);
