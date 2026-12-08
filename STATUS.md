@@ -1,0 +1,65 @@
+# SigmaOS-file-writer — Status, Connections & AI Agent Development Rules
+
+> **Last Inspected:** 2026-12-08 | **Component ID:** `sigmaos-file-writer` | **License:** `GPL-3.0-or-later`
+
+## 1. Current Working Status
+
+- **Description:** Minimal distraction-free text writer
+- **Working State:** **Implemented & Tested**
+- **Component Metadata:** Name `SigmaOS-file-writer` · Version `0.1.0` · Kind `file_writer` · Category `Creative`
+- **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
+- **Test Evidence:** 6 unit tests passing with cargo test --offline
+- **Next Milestone:** GTK4/libadwaita distraction-free view binding
+- **Primary Language & Build:** `Rust` (`Cargo.toml`, `Makefile`)
+- **Codebase Footprint:** 7 source file(s), 645 non-empty LOC, 2 dedicated test file(s), Unit/Inline Tests: Yes
+- **Rust Safety Guard:** Yes (`#![forbid(unsafe_code)]` present)
+- **Cargo Crates:** `anyhow`, `env_logger`, `log`, `serde`, `thiserror`, `toml`
+- **CI Workflows:** `ci.yml`
+- **Git State:** Branch `main` · Remote `https://github.com/AaryanSinghChauhan09/SigmaOS-file-writer.git` · Last Commit: `dc01301 (2026-12-07) Add file-writer CLI over DocumentBuffer` · Dirty Paths: 2
+
+## 2. Connection Status (SigmaOS Fleet Interconnectivity)
+
+- **Provides:** None declared
+- **Consolidation / Suite Status:** Consolidated into suite `file_system` (`SigmaOS-file-manager-system`)
+- **Fleet Control Plane (`SigmaOS`):** `tools-sigmaos.sh` Present · `AGENTS.md` Present · `COMPONENTS.toml` Registered
+- **GitHub Wiki Staging (`wiki/`):** Present (WARNING: contains unreplaced `$comp` placeholder)
+- **Reverse Dependents (0):** None
+- **Declared Dependencies (1, 0 unresolved):**
+- `SigmaOS-system` -> Resolved to sibling `SigmaOS-system` (Maturity: `Implemented`, LOC: 535)
+
+## 3. AI Agent Rules for Future Development
+
+### 3.1 Core SigmaOS Engineering Rules (Mandatory)
+
+- **No Demo & No Stub:** Every scaffold or placeholder must be upgraded to real, tested, production-ready code. Never leave `todo!()`, `unimplemented!()`, or dummy outputs.
+- **SigmaOS Identity Only:** Shipped code, comments, UI strings, and docs must carry SigmaOS identity only — never reference upstream/external project names in shipped code or UI.
+- **Verification Gate:** Before marking any change done:
+  - Enforce `#![forbid(unsafe_code)]` in crate root (`src/lib.rs` / `src/main.rs`).
+  - Run `cargo fmt --all -- --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo build`, and `cargo test`.
+- **Testing Standard (AAA + FIRST):** Write Fast, Isolated, Repeatable, Self-Validating, Timely tests using Arrange-Act-Assert, including deterministic failure-path tests.
+- **Security & Git Hygiene:** Single `main` branch (feature branches only for tested work, merged after tests pass). Never commit secrets/keys/tokens; use env vars or SigmaOS secret manager. Maintain `GPL-3.0-or-later` licensing and SOLID/DRY/KISS/YAGNI principles.
+- **Registry Sync:** Keep `COMPONENT.toml` truthful and run `make verify` in `SigmaOS` when changing `[contract]` `provides` or `depends_on`.
+
+### 3.2 Domain-Specific Rules (Office Suite, Documents, Spreadsheets & Publishing)
+
+Architectural and reliability patterns inspired by mature open-source components in this domain:
+
+- **Comparable Open-Source Inspirations:** LibreOffice & ONLYOFFICE (ODF/OOXML document models); Typst & Pandoc (incremental layout & AST format conversion); Thunderbird / CalDAV-IMAP (local-first mail & calendar sync).
+
+- Keep the document AST/model strictly decoupled from rendering and export backends (PDF/HTML/ODF/OOXML).
+- Follow SigmaOS offline-first, zero-CDN web/app standards: bundle all fonts, icons, and scripts locally.
+- Maintain deterministic round-trip import/export tests so formatting and formulas never silently drop data.
+- Protect against zip-bombs, XXE, and malformed embedded macros when parsing external documents.
+
+## 4. Future Development Plan (Open-Source Inspired Roadmap)
+
+### 4.1 Immediate Actions (Stabilize & Verify)
+
+- [ ] Replace `$comp` template placeholders in `wiki/` and sync to the SigmaOS GitHub Wiki.
+- [ ] Deliver declared next milestone: GTK4/libadwaita distraction-free view binding.
+
+### 4.2 Architecture & Feature Roadmap (Office Suite, Documents, Spreadsheets & Publishing)
+
+1. Decouple canonical document AST from ODF/OOXML/PDF/Markdown renderers with round-trip fidelity tests (Typst/Pandoc pattern).
+2. Ensure 100% offline-first local asset bundling (zero CDN) and sandboxed parsing for untrusted documents.
+3. Integrate unified suite IPC with `SigmaOS-office` for seamless cross-app linking.
