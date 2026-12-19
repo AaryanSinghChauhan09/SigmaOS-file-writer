@@ -1,6 +1,6 @@
 ---
 name: sigmaos-file-writer-maintenance
-description: Maintain SigmaOS-file-writer (system): Minimal distraction-free text writer
+description: "Maintain SigmaOS-file-writer (system): Minimal distraction-free text writer"
 ---
 
 # SigmaOS-file-writer Maintenance & Parity Skill
